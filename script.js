@@ -1,0 +1,363 @@
+/* ============ EDITA SOLO ESTA PARTE ============
+
+   REGLAS PARA NO ROMPER NADA (JavaScript es estricto):
+   1) TODO texto va entre comillas rectas "así". Sin comillas, JavaScript cree que es
+      una variable y la página se queda vacía (ejemplo del error: desc: [Hola] ✗  →  desc: ["Hola"] ✓).
+   2) Si el texto lleva comillas dobles adentro, escríbelas así: \"  (o usa comillas simples '...').
+   3) Los teclados del celular a veces ponen comillas curvas “ ” : NO sirven, deben ser " ".
+   4) Entre un elemento y otro de una lista va coma (después del último no hace falta). Si falta entre
+      dos pares [..] [..] seguidos NO sale error, pero esos datos desaparecen de la página sin avisar.
+   5) Si te equivocas, ahora aparece un aviso abajo con la línea del error (script.js).
+
+   FORMATO DE CADA CAMPO:
+   - Textos sueltos ........ name, url, img, note, quote, inspired, role  →  "texto"
+   - Lista de párrafos ..... desc  →  ["Párrafo 1", "Párrafo 2"]   (o [] para dejarla vacía)
+   - Lista de pares ........ side  →  [["Etiqueta", "Texto"], ["Etiqueta", "Texto"]]   (o [])
+   - Resalte ............... pon *asteriscos* alrededor de lo que quieras resaltar
+   ================================================= */
+const BOT = {
+  name: "Jureon Golding",
+  url: "https://elbachira.github.io/Jureon/",
+  img: "stellan.png",
+  data: [
+    ["Nombre", "Jureon Golding"],
+    ["Edad", "19 años"],
+    ["Ocupación", "Estudiante"],
+    ["Altura", "1.82 m"],
+    ["Última actualización", "12/12/2026"]
+  ],
+  note: "Más bots",
+  quote: "Jureon Golding, el *chico popular* y encantador de la preparatoria, oculta un pasado marcado por el abandono y una *obsesión enfermiza* hacia su antiguo amigo de la infancia. Incapaz de aceptar su *propia sexualidad* ni el rechazo que sufrió años atrás, se infiltró en tu escuela para *destruir tu reputación* con mentiras y acoso. Sin embargo, tras su fachada de *crueldad y desprecio*, sigue guardando tus cosas en secreto y anhela desesperadamente tu atención.",
+  desc: ["Tu rol: Eres el *antiguo mejor amigo* de Jureon, a quien alejaste en la infancia por su actitud posesiva. Ahora soportas el *aislamiento y el acoso* que él mismo orquestó en tu contra, mientras intenta *quitarte a la chica* que te gusta por puros celos. Pese a sus golpes e insultos, tu *silenciosa resiliencia* y esa sonrisa triste que aún le dedicas lo están quebrando por dentro.."],
+  role: "",
+  side: [],
+  inspired: "",
+  rating: [["🎭", "Drama", 5], ["🥀", "Angst", 5], ["🚩", "Red Flags", 5], ["🌶️", "Spicy", 3.5], ["✨", "Fantasía", 0], ["💌", "Amor", 4.5]],
+  plats: [
+    ["SillyTavern", "fa-beer-mug-empty", "https://drive.google.com/file/d/1QZZppoNsiiDvd86uqx7HJrDJYd270hjf/view?usp=drivesdk"],
+    ["Janitor", "fa-robot", "https://janitorai.com/characters/28de3301-9de3-45c0-8b6c-bcdba3b5bb57_character-jureon"],
+    ["Caveduck", "fa-dungeon", "https://caveduck.io/es/share/characters/229085c8-e2c1-4a11-89a9-5f24b80c92ce?_share_hash="]
+  ],
+  tags: ["Boys Love (BL)", "Acoso Escolar", "Doble Cara"],
+  songs: [{
+    title: "Love Like You",
+    artist: "Rebecca Sugar",
+    src: "song.mp3",
+    cover: "https://www.image2url.com/r2/default/images/1797026859296-8ecc97c8-acbc-4cb6-baf3-8ee2e8089fcc.jpg",
+    lyrics: [
+      ["0:07", "Si tan solo pudiera empezar a ser"],
+      ["0:10", "La mitad de lo que piensas de mí"],
+      ["0:13", "Podría hacer cualquier cosa"],
+      ["0:15", "Incluso podría aprender a amar"],
+      ["0:19", "Cuando veo la forma en que actúas"],
+      ["0:22", "Preguntándome cuándo vas a volver"],
+      ["0:25", "Podría hacer cualquier cosa"],
+      ["0:27", "Incluso podría aprender a amar..."],
+      ["0:30", "Como tú"],
+      ["0:36", "Como tú"],
+      ["0:41", "Amar"],
+      ["0:43", "Como tú"],
+      ["0:54", "Siempre pensé que tal vez era alguien malo"],
+      ["0:57", "Ahora no me queda duda de que es verdad"],
+      ["1:00", "Porque..."],
+      ["1:01", "Pienso que eres tan bueno"],
+      ["1:03", "Y yo no soy nada como tú"],
+      ["1:06", "Mírate avanzar"],
+      ["1:08", "Simplemente te adoro"],
+      ["1:09", "Desearía saber..."],
+      ["1:13", "¿Qué te hace pensar que soy tan especial?"],
+      ["1:20", "Si tan solo pudiera empezar a hacer"],
+      ["1:23", "Algo que este bien para tí"],
+      ["1:26", "Haría cualquier cosa"],
+      ["1:29", "Incluso aprendería a amar..."],
+      ["1:38", "Cuando veo la forma en que miras"],
+      ["1:41", "Conmocionado por todo lo que tardó"],
+      ["1:44", "Podría hacer cualquier cosa"],
+      ["1:46", "Incluso podría aprender a amar"],
+      ["1:49", "Cómo tú"],
+      ["1:54", "Amar como tú"],
+      ["2:01", "Amarme como tú"]
+    ]
+  }]
+};
+
+const BIENVENIDA = {
+  saludo: "Bienvenidos",
+  intro: "Disfruto muchísimo hacer bots para ustedes. Ojalá disfruten toda esta trama, y todo lo que todavía está por venir.",
+  foto: "https://www.image2url.com/r2/default/images/1796241085204-0c97a9e2-2d85-43e9-acf9-c773e518c8fa.jpg",
+  nombre: "Bachira",
+  alias: "RoostBach",
+  tags: ["procrastinador", "creador de bots", "He/Him/Él"],
+  porque: "¿Por qué hago bots?",
+  mensaje: "Vivo con la cabeza un poquito en las nubes porque tengo ensoñación excesiva, así que mi mente nunca se queda quieta y siempre está tejiendo historias nuevas. Lo que más me gusta es tomar esos mundos que imagino y darles forma como bots para que otras personas también puedan entrar y disfrutarlos—aunque, siendo honestos, muchas de esas ideas terminan siendo un pequeño reflejo de lo que llevo dentro y se quedan proyectadas ahí.",
+  si: "leer, charla casual, natación, caminar, drama, batidos, The Neighbourhood",
+  no: "mucha gente, anuncios, batería baja, comida caliente, ansiedad, TOC, prisas",
+  cierre: "Gracias por quedarse, por leer y por darle vida a cada personaje."
+};
+
+const AMIGOS = {
+  titulo: "amigos creadores",
+  texto: "Gente talentosa que admiro. ¡Pasa a ver sus bots!",
+  lista: [
+    ["Dorethey", "Creadora de bots", "https://www.image2url.com/r2/default/images/1796241911809-a04afd94-e13f-492a-97c0-a98d2bae2431.webp", "https://janitorai.com/profiles/e244d1ee-b60b-49ec-ae5e-cbb1dff51cfb_profile-of-shyii-rethey"],
+    ["Annetts",  "Creadora de bots", "https://www.image2url.com/r2/default/images/1796242050729-56eba9d1-94d8-47ea-8c0e-21d8a36e2fb9.webp", "https://janitorai.com/es/profiles/6c841cda-cf30-4136-96eb-f8fd266d4a3d_profile-of-annettss"],
+    ["Isa",      "Creadora de bots", "https://www.image2url.com/r2/default/images/1796241429503-cbf15063-39c2-495f-80e1-c05ed0ad7c88.webp", "https://janitorai.com/profiles/09f32e71-79ea-46db-b0ab-7eddcfe3b1c8_profile-of-isaliluv"],
+    ["Nero",     "Creador de bots",  "https://www.image2url.com/r2/default/images/1796241642270-32c51953-8c0b-483b-b541-b2530434626e.webp", "https://janitorai.com/profiles/f8062e86-29bc-432a-970c-91be32daaa4b_profile-of-nero-kbronero"]
+  ],
+  gracias: "Los quiero mucho ♡",
+  mensaje: "Admiro su talento y el cariño que le ponen a cada personaje. Gracias por ser mis amigos, ¡son lo mejor! ^^"
+};
+/* ============================================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '\x26amp;', '<': '\x26lt;', '>': '\x26gt;', '"': '\x26quot;', "'": '\x26#39;' }[c]));
+const fmt = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
+const list = v => [].concat(v || []).filter(Boolean);
+/* a prueba de despistes: acepta "texto" o ["texto"]; y en pares, ["Etiqueta"] o ["Etiqueta","Texto"] */
+const arr = v => v == null || v === '' ? [] : Array.isArray(v) ? v : [v];
+const rows = v => list(v).map(x => Array.isArray(x) ? x : [x]).filter(r => r.some(Boolean));
+
+document.title = (BOT.name || 'Calendario de Adviento') + ' · Bachira';
+$('#url').textContent = BOT.url || '';
+$('#name').textContent = BOT.name || '';
+
+const im = $('#img');
+im.alt = 'Retrato de ' + (BOT.name || 'el personaje');
+im.onerror = () => im.style.opacity = 0;
+if (BOT.img) im.src = BOT.img; else im.style.opacity = 0;
+
+const up = '<i class="fas fa-angles-down" aria-hidden="true"></i>';
+if (BOT.note) $('#note').innerHTML = up + '<span>' + fmt(BOT.note) + '</span>' + up; else $('#note').remove();
+
+const isUpd = k => /actualiz/i.test(k);
+const ICO = [
+  [/nombre/i, 'fa-signature'],
+  [/edad/i, 'fa-cake-candles'],
+  [/ocupaci|trabajo|oficio/i, 'fa-id-badge'],   /* ocupación: gafete de trabajo, sirve para cualquier oficio */
+  [/altura|estatura/i, 'fa-ruler-vertical'],
+  [/g[eé]nero|sexo/i, 'fa-venus-mars'],
+  [/cumple|nacimiento/i, 'fa-gift'],
+  [/origen|pa[ií]s/i, 'fa-earth-americas'],
+  [/preferencia|orientaci/i, 'fa-heart']
+];
+const DATA = rows(BOT.data);
+const info = DATA.filter(([k]) => !isUpd(k));
+if (info.length) $('#dat').innerHTML = info.map(([k, v, c]) =>
+  `<div class="d"><span class="di"><i class="fas ${esc(c || (ICO.find(([r]) => r.test(k)) || [0, 'fa-star'])[1])}" aria-hidden="true"></i></span><div><em>${esc(k)}</em><b>${fmt(v)}</b></div></div>`).join('');
+else $('#dat').remove();
+
+const paras = list(BOT.desc).concat(list(BOT.role));
+$('#desc').innerHTML =
+  (BOT.quote ? `<p class="q">${fmt(BOT.quote)}</p>` : '') +
+  paras.map(p => `<p>${fmt(p)}</p>`).join('');
+
+const upd = DATA.find(([k]) => isUpd(k));
+$('#ver').innerHTML =
+  [...rows(BOT.side), ...(upd ? [upd] : [])].map(([k, v]) => `<p><b>${fmt(k)}</b> <span>${fmt(v)}</span></p>`).join('') +
+  (BOT.inspired ? `<p class="mark"><span>Bot inspirado en ${fmt(BOT.inspired)}.</span></p>` : '');
+
+/* Paleta de barras (de la paleta del fondo): escarcha, crepúsculo, rosa seca, hueso, niebla, rubor, plata */
+const PAL = [
+  ['#C9D6E3', '#5E7489'],
+  ['#B9BBD9', '#4B4E63'],
+  ['#EE8FAA', '#8B3F5E'],
+  ['#EBDCC1', '#9A8460'],
+  ['#A9BDD0', '#3F5166'],
+  ['#F2B6C7', '#A34B6C'],
+  ['#DDE3EA', '#7F8FA1'],
+  ['#D7C9B3', '#6E5A6B']
+];
+const RT = rows(BOT.rating);
+if (RT.length) {
+  $('#rating').innerHTML = RT.map(([i, n, v], k) => {
+    const x = Number(v) || 0, s = Math.max(0, Math.min(5, Math.round((x > 5 ? x / 20 : x) * 2) / 2)), [c1, c2] = PAL[k % PAL.length];
+    const bars = [0, 1, 2, 3, 4].map(j => {
+      const f = Math.max(0, Math.min(1, s - j));
+      return `<i${f > 0 && f < 1 ? ' class="h"' : ''} style="--f:${f * 100}%;--d:${(.5 + (k * 5 + j) * .05).toFixed(2)}s"></i>`;
+    }).join('');
+    return `<div class="r a${k % 6}" style="--c1:${c1};--c2:${c2};--k:${k}" title="${esc(n)} ${s}/5">` +
+      `<div class="rn"><span class="ri" aria-hidden="true">${i}</span><b>${esc(n)}</b><em><i class="fas fa-star" aria-hidden="true"></i> ${s}/5</em></div>` +
+      `<div class="bars" role="img" aria-label="${esc(n)}: ${s} de 5">${bars}</div></div>`;
+  }).join('');
+} else { $('#rating').remove(); $('.rt').remove(); }
+
+$('#plats').innerHTML = rows(BOT.plats).map(([n, i, u]) =>
+  `<a class="pl" href="${esc(u)}" target="_blank" rel="noopener"><i class="fas ${esc(i)}"></i><span>${esc(n)}</span></a>`).join('');
+$('#tags').innerHTML = list(BOT.tags).map(t => `<span>${esc(t)}</span>`).join('');
+if (!list(BOT.tags).length) $('#tags').remove();
+
+const BL = (typeof BOTS_LIST !== 'undefined' && Array.isArray(BOTS_LIST)) ? BOTS_LIST : [];
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const sinBot = b => !b || !b.url || !b.imagen || /ejemplo|your_|pr[oó]ximamente/i.test(b.nombre + b.imagen);
+const regalo = '<svg class="g" aria-hidden="true"><use href="#gift"/></svg>';
+const strip = $('#strip');
+
+strip.addEventListener('error', e => {
+  if (e.target.tagName !== 'IMG') return;
+  e.target.parentNode.classList.add('gf');
+  e.target.outerHTML = regalo;
+}, true);
+
+strip.onclick = e => {
+  const g = e.target.closest('.gf[data-d]');
+  if (!g) return;
+  $('#gt').textContent = 'Regalo sorpresa';
+  open('#m-gift');
+};
+
+const GR = [['Masculinos', 'm', b => norm(b.genero) !== 'femenino'], ['Femeninos', 'f', b => norm(b.genero) === 'femenino']];
+strip.innerHTML = GR.map(([t, k, f]) => {
+  const l = BL.filter(f);
+  return l.length ? `<section class="grp ${k}"><h2 class="sec"><span>${t}</span></h2><div class="tiles">` +
+    l.map((b, i) => sinBot(b)
+      ? `<button class="bt gf" type="button" data-d="${i + 1}" aria-label="Regalo sorpresa: llegará pronto">${regalo}<span>Pronto</span></button>`
+      : `<a class="bt" href="${esc(b.url)}" title="${esc(b.nombre)}"><img src="${esc(b.imagen)}" alt="" loading="lazy" decoding="async"><span>${esc(b.nombre)}</span></a>`).join('') + '</div></section>' : '';
+}).join('') || '<p class="empty">Los bots aparecerán aquí ♡</p>';
+
+/* cielo nocturno: pétalos de rosa seca + copos + destellos de hueso + polvo de plata */
+const rnd = (a, b) => a + Math.random() * (b - a);
+const f1 = (a, b) => rnd(a, b).toFixed(1);
+$('#sky').innerHTML = Array.from({ length: 34 }, (_, k) => k < 8
+  ? `<i class="sp pt" style="left:${f1(0, 98)}%;--w:${f1(9, 15)}px;--dx:${f1(-14, 14)}vw;--r:${f1(160, 420)}deg;animation-duration:${f1(15, 27)}s;animation-delay:-${f1(0, 26)}s"></i>`
+  : k < 16
+  ? `<i class="sp fl fas fa-snowflake" style="left:${f1(0, 98)}%;font-size:${f1(8, 14)}px;--dx:${f1(-8, 8)}vw;--r:${f1(-200, 200)}deg;animation-duration:${f1(18, 32)}s;animation-delay:-${f1(0, 30)}s"></i>`
+  : k < 24
+  ? `<i class="sp gl fas fa-star" style="left:${f1(2, 96)}%;top:${f1(0, 94)}%;font-size:${f1(7, 13)}px;animation-duration:${f1(2.8, 5.4)}s;animation-delay:-${f1(0, 5)}s"></i>`
+  : `<i class="sp ff" style="left:${f1(2, 98)}%;top:${f1(2, 98)}%;--s:${f1(3, 6)}px;animation-duration:${f1(2.6, 5.2)}s;animation-delay:-${f1(0, 5)}s"></i>`).join('');
+
+const au = $('#au'), S = arr(BOT.songs).filter(s => s && typeof s === 'object'), cv = $('#dimg'), LB = $('#lall');
+let si = 0, li = -1;
+const fm = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
+const secs = t => typeof t === 'string' ? t.split(':').reduce((a, n) => a * 60 + (parseFloat(n) || 0), 0) : t;
+const ly = () => arr(S[si] && S[si].lyrics).map(l =>
+  Array.isArray(l) ? { time: secs(l[0]), line: l[1] } :
+  typeof l === 'string' ? { line: l } : { ...l, time: l.time == null ? null : secs(l.time) });
+
+cv.onload = () => cv.classList.add('ok');
+cv.onerror = () => cv.classList.remove('ok');
+const setCover = src => {
+  if (!src) { cv.classList.remove('ok'); cv.removeAttribute('src'); return; }
+  if (cv.getAttribute('src') !== src) { cv.classList.remove('ok'); cv.src = src; }
+};
+
+function load(i) {
+  si = (i + S.length) % S.length;
+  const s = S[si], L = ly();
+  au.src = s.src;
+  $('#st').textContent = s.title;
+  $('#sa').textContent = s.artist;
+  setCover(s.cover);
+  LB.innerHTML = L.length
+    ? L.map(l => l.line ? `<p${l.time != null ? ` data-t="${l.time}"` : ''}>${esc(l.line)}</p>` : '<p class="gap"></p>').join('')
+    : '<p class="soon">La letra aparecerá aquí ♪</p>';
+  LB.scrollTop = 0; li = -1;
+  $('#fill').style.width = '0'; $('#cur').textContent = '0:00'; $('#dur').textContent = '0:00';
+  $('#trk').setAttribute('aria-valuenow', 0);
+}
+const go = d => { load(si + d); au.play().catch(() => {}); };
+
+if (S.length) {
+  const fav = $('.fav-btn');
+  fav.onclick = () => {
+    const on = fav.classList.toggle('active');
+    fav.setAttribute('aria-pressed', on);
+    fav.firstElementChild.className = (on ? 'fas' : 'far') + ' fa-heart';
+  };
+  LB.onclick = e => {
+    const p = e.target.closest('p[data-t]');
+    if (p && au.duration) au.currentTime = +p.dataset.t;
+  };
+  $('#pp').onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
+  $('#prev').onclick = () => go(-1);
+  $('#next').onclick = () => go(1);
+  au.onplay = au.onpause = () => {
+    const p = !au.paused;
+    document.querySelector('.player-card').classList.toggle('playing', p);
+    $('#pp i').className = 'fas fa-' + (p ? 'pause' : 'play');
+  };
+  au.onended = () => go(1);
+  au.onloadedmetadata = () => $('#dur').textContent = fm(au.duration);
+  au.ontimeupdate = () => {
+    $('#cur').textContent = fm(au.currentTime);
+    const pc = au.duration ? au.currentTime / au.duration * 100 : 0;
+    $('#fill').style.width = pc + '%';
+    $('#trk').setAttribute('aria-valuenow', Math.round(pc));
+    let k = -1;
+    ly().forEach((l, j) => { if (l.time != null && au.currentTime >= l.time) k = j; });
+    if (k !== li) {
+      li = k;
+      [...LB.children].forEach((p, j) => p.classList.toggle('on', j === k));
+      const p = LB.children[k];
+      if (p) LB.scrollTo({ top: p.offsetTop - LB.clientHeight / 2 + p.offsetHeight / 2, behavior: 'smooth' });
+    }
+  };
+
+  const trk = $('#trk');
+  let drag = false;
+  const seek = e => {
+    if (!au.duration) return;
+    const r = trk.getBoundingClientRect();
+    au.currentTime = Math.min(Math.max(e.clientX - r.left, 0), r.width) / r.width * au.duration;
+  };
+  trk.onpointerdown = e => { drag = true; trk.setPointerCapture(e.pointerId); seek(e); };
+  trk.onpointermove = e => { if (drag) seek(e); };
+  trk.onpointerup = trk.onpointercancel = () => { drag = false; };
+  trk.onkeydown = e => {
+    const d = e.key === 'ArrowRight' ? 5 : e.key === 'ArrowLeft' ? -5 : 0;
+    if (d && au.duration) { au.currentTime = Math.min(Math.max(au.currentTime + d, 0), au.duration); e.preventDefault(); }
+  };
+  load(0);
+} else {
+  $('.music-section').remove();
+}
+
+let last;
+const open = id => {
+  last = document.activeElement;
+  const m = $(id);
+  m.classList.add('open');
+  document.documentElement.classList.add('lock');
+  m.querySelector('.x').focus();
+};
+const close = () => {
+  const m = document.querySelector('.modal.open');
+  if (!m) return;
+  m.classList.remove('open');
+  document.documentElement.classList.remove('lock');
+  if (last) last.focus();
+};
+
+$('#wb').onclick = () => open('#m-wel');
+
+$('#ft').textContent = AMIGOS.titulo; $('#fs').textContent = AMIGOS.texto;
+$('#fh').textContent = AMIGOS.gracias; $('#fm').textContent = AMIGOS.mensaje;
+$('#fl').innerHTML = rows(AMIGOS.lista).map(([n, r, f, u]) => {
+  const t = u ? 'a' : 'div';
+  return `<${t} class="fc"${u ? ` href="${esc(u)}" target="_blank" rel="noopener" aria-label="Visitar a ${esc(n)}"` : ''}>` +
+    `<span class="av"><b aria-hidden="true">${esc(String(n).charAt(0).toUpperCase())}</b>${f ? `<img src="${esc(f)}" alt="" onerror="this.remove()">` : ''}</span>` +
+    `<strong>${esc(n)}</strong><small>${esc(r)}</small></${t}>`;
+}).join('');
+$('#fb').onclick = () => open('#m-fr');
+
+const BV = BIENVENIDA;
+$('#wbody').innerHTML =
+  `<div class="orn" aria-hidden="true">❄ ♡ ❄</div><h3 class="hello">${esc(BV.saludo)}</h3><p class="intro">${fmt(BV.intro)}</p>` +
+  `<section class="pres"><div class="ptb"><span aria-hidden="true"><i class="fas fa-xmark"></i><i class="fas fa-rotate"></i><i class="fas fa-calendar-days"></i></span><b>${esc(BV.nombre)} ✧</b></div>` +
+  `<figure class="pf"><span aria-hidden="true">♡</span>${BV.foto ? `<img src="${esc(BV.foto)}" alt="${esc(BV.nombre)}" onerror="this.remove()">` : ''}</figure>` +
+  `<h2 class="alias">${esc(BV.alias)}</h2><div class="ptags">${list(BV.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div></section>` +
+  `<section class="why"><h4><i class="fas fa-heart" aria-hidden="true"></i>${esc(BV.porque)}</h4><p>${fmt(BV.mensaje)}</p></section>` +
+  `<div class="sn"><section><h4>(ˊ▽ˋ)! sí</h4><p>${esc(BV.si)}</p></section><section class="no"><h4>(;ˊ∀ˋ) no</h4><p>${esc(BV.no)}</p></section></div>` +
+  `<p class="intro cierre">${fmt(BV.cierre)}</p><p class="sign">con mucho amor,<br><span>${esc(BV.nombre)}</span> ♡</p>`;
+
+document.querySelectorAll('.modal').forEach(m => m.onclick = e => { if (e.target === m || e.target.closest('.x')) close(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') return close();
+  if (e.key !== 'Tab') return;
+  const m = document.querySelector('.modal.open');
+  if (!m) return;
+  const f = [...m.querySelectorAll('button,a[href]')];
+  if (!f.length) return;
+  const a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === a) { z.focus(); e.preventDefault(); }
+  else if (!e.shiftKey && document.activeElement === z) { a.focus(); e.preventDefault(); }
+});
