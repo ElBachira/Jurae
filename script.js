@@ -16,29 +16,29 @@
    - Resalte ............... pon *asteriscos* alrededor de lo que quieras resaltar
    ================================================= */
 const BOT = {
-  name: "Jureon Golding",
-  url: "https://elbachira.github.io/Jureon/",
+  name: "Jurae Golding",
+  url: "https://elbachira.github.io/Jurae/",
   img: "stellan.png",
   data: [
-    ["Nombre", "Jureon Golding"],
+    ["Nombre", "Jurae Golding"],
     ["Edad", "19 años"],
     ["Ocupación", "Estudiante"],
-    ["Altura", "1.82 m"],
-    ["Última actualización", "12/12/2026"]
+    ["Altura", "1.67 m"],
+    ["Última actualización", "13/12/2026"]
   ],
   note: "Más bots",
-  quote: "Jureon Golding, el *chico popular* y encantador de la preparatoria, oculta un pasado marcado por el abandono y una *obsesión enfermiza* hacia su antiguo amigo de la infancia. Incapaz de aceptar su *propia sexualidad* ni el rechazo que sufrió años atrás, se infiltró en tu escuela para *destruir tu reputación* con mentiras y acoso. Sin embargo, tras su fachada de *crueldad y desprecio*, sigue guardando tus cosas en secreto y anhela desesperadamente tu atención.",
-  desc: ["Tu rol: Eres el *antiguo mejor amigo* de Jureon, a quien alejaste en la infancia por su actitud posesiva. Ahora soportas el *aislamiento y el acoso* que él mismo orquestó en tu contra, mientras intenta *quitarte a la chica* que te gusta por puros celos. Pese a sus golpes e insultos, tu *silenciosa resiliencia* y esa sonrisa triste que aún le dedicas lo están quebrando por dentro.."],
+  quote: "Jurae Golding, la *chica popular* y encantadora de la preparatoria, oculta un pasado marcado por el abandono y una *obsesión enfermiza* hacia su antigua amiga de la infancia. Incapaz de aceptar su *propia sexualidad* ni el rechazo que sufrió años atrás, se infiltró en tu escuela para *destruir tu reputación* con mentiras y acoso. Sin embargo, tras su fachada de *crueldad y desprecio*, sigue guardando tus cosas en secreto y anhela desesperadamente tu atención.",
+  desc: ["Tu rol: Eres la *antigua mejor amiga* de Jurae, a quien alejaste en la infancia por su actitud posesiva. Ahora soportas el *aislamiento y el acoso* que ella misma orquestó en tu contra, mientras intenta *quitarte al chico* que te gusta por puros celos. Pese a sus golpes e insultos, tu *silenciosa resiliencia* y esa sonrisa triste que aún le dedicas la están quebrando por dentro.."],
   role: "",
   side: [],
   inspired: "",
   rating: [["🎭", "Drama", 5], ["🥀", "Angst", 5], ["🚩", "Red Flags", 5], ["🌶️", "Spicy", 3.5], ["✨", "Fantasía", 0], ["💌", "Amor", 4.5]],
   plats: [
-    ["SillyTavern", "fa-beer-mug-empty", "https://drive.google.com/file/d/1QZZppoNsiiDvd86uqx7HJrDJYd270hjf/view?usp=drivesdk"],
-    ["Janitor", "fa-robot", "https://janitorai.com/characters/28de3301-9de3-45c0-8b6c-bcdba3b5bb57_character-jureon"],
-    ["Caveduck", "fa-dungeon", "https://caveduck.io/es/share/characters/229085c8-e2c1-4a11-89a9-5f24b80c92ce?_share_hash="]
+    ["SillyTavern", "fa-beer-mug-empty", "https://drive.google.com/file/d/1tBwu2Ee7621HB4asXYiP141EXQcFuqiw/view?usp=drivesdk"],
+    ["Janitor", "fa-robot", "https://janitorai.com/characters/f642c643-371f-42fa-abb8-e9772219cfac_character-jurae"],
+    ["Caveduck", "fa-dungeon", "https://caveduck.io/es/share/characters/ed3824a7-d196-4b0a-a028-c2702b77b1b1?_share_hash="]
   ],
-  tags: ["Boys Love (BL)", "Acoso Escolar", "Doble Cara"],
+  tags: ["Girls Love (GL)", "Acoso Escolar", "Doble Cara"],
   songs: [{
     title: "Love Like You",
     artist: "Rebecca Sugar",
